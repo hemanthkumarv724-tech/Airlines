@@ -1,0 +1,6 @@
+{
+  "name": "SkyWings Airlines",
+  "description": "Premium airline booking portal with live flight tracking, interactive route maps, visual seat selection, festival offers, passenger dashboard, and admin flight control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

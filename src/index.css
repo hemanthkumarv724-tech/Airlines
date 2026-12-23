@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --sw-navy: #0B1F3A;
+    --sw-navy-deep: #071426;
+    --sw-sky: #0284C7;
+    --sw-sky-light: #38BDF8;
+    --sw-surface: #FFFFFF;
+    --sw-canvas: #F4F7FB;
+    --sw-border: #D9E2EC;
+  }
+
+  .dark {
+    --sw-surface: #0F1D32;
+    --sw-canvas: #071222;
+    --sw-border: #1E3352;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--sw-canvas);
+    color: #0F172A;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: var(--sw-canvas);
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tabular numerals for fares, durations, PNRs, and schedule times */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Commercial airline elevated card surface */
+.sw-card {
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(11, 31, 58, 0.05), 0 6px 16px rgba(11, 31, 58, 0.03);
+}
+
+.dark .sw-card {
+  background-color: #0f1d32;
+  border-color: #1e3352;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, .print\:hidden {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
